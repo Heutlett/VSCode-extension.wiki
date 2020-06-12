@@ -1,1 +1,1 @@
-x
+![](https://estudianteccr-my.sharepoint.com/:i:/g/personal/adrian_araya_estudiantec_cr/EevhAk4bwkhHiMF_aRu23NkB_I4Nil8xkMPVYwlZGVFdgA?e=RTKCet)x
