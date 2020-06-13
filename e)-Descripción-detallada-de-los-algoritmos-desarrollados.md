@@ -35,3 +35,8 @@ En este algoritmo se utilizan los JSON generados por el algoritmo anterior. El a
 ## Generating table in VSCode extension from JSON file
 Para esto se utilizan también los JSON files generados por el primer algoritmo, este toma todos los datos relevantes de este json y arma una tabla en un webview de la extension de VSCode. Este algoritmo se encuentra en un loop que se ejecuta cada 2 segundos manteniendo la tabla actualizada en su mayor parte del tiempo. Para este algoritmo se tuvieron que utilizar template strings ya que el webview está protegido y no permite la inserción de un html y script propio.
 
+## Intercambio de modo local a remoto y viceversa
+Esta es la parte más compleja de la progra, ya que debe pasar todo el estado actual del garbage collector local al garbage collector remoto y viceversa, conservando el estado de todos estos con sus referencias, datos, ids y tipos. Para este procedimiento se utilizaron los json que se generan mediante los algoritmos de parsing que se explicaron previamente, estos se pasan mediante sockets desde la memoria local hacía el servidor y viceversa. 
+
+Cada vez que se hace esta transferencia el garbage collector "emisor", es decir, el que envía los punteros, se vacía después de mandar los punteros y detiene su "thread anti memory leaks" y se queda a la espera de una indicación para volver a funcionar.
+
